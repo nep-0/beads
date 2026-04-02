@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Bead Pattern Generator</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="panel controls">
+      <h1>Pixel Bead Pattern Generator</h1>
+
+      <div class="row">
+        <label for="imageInput">Source image</label>
+        <input id="imageInput" type="file" accept="image/*" />
+      </div>
+
+      <fieldset>
+        <legend>AI Optimize (SiliconFlow)</legend>
+        <div class="row">
+          <label for="sfApiKey">API key</label>
+          <input id="sfApiKey" type="password" placeholder="sk-..." />
+        </div>
+        <div class="row">
+          <label for="sfPrompt">Optimize prompt</label>
+          <textarea id="sfPrompt" rows="4">Pixel art game small animated character sprite, only a few pixels, preserve main character, remove everything else.</textarea>
+        </div>
+        <div class="row actions">
+          <button id="optimizeImageBtn" type="button">Optimize Image</button>
+          <button id="downloadOptimizedBtn" type="button">Download Optimized</button>
+        </div>
+        <div class="image-compare" id="imageCompare">
+          <div>
+            <h3>Original</h3>
+            <img id="originalPreview" alt="Original image preview" />
+          </div>
+          <div>
+            <h3>Optimized</h3>
+            <img id="optimizedPreview" alt="Optimized image preview" />
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="row split">
+        <div>
+          <label for="patternWidth">Pattern width (beads)</label>
+          <input id="patternWidth" type="number" min="8" max="300" value="64" />
+        </div>
+        <div>
+          <label for="patternHeight">Pattern height (beads)</label>
+          <input id="patternHeight" type="number" min="8" max="300" value="64" />
+        </div>
+      </div>
+
+      <div class="row split">
+        <div>
+          <label for="denoise">Denoise (0-5)</label>
+          <input id="denoise" type="range" min="0" max="5" value="2" step="1" />
+        </div>
+        <div>
+          <label for="paletteSize">Max palette colors</label>
+          <input id="paletteSize" type="number" min="2" max="256" value="32" />
+        </div>
+      </div>
+
+      <div class="row actions">
+        <button id="generateBtn" type="button">Generate Blueprint</button>
+        <button id="fitBtn" type="button">Fit to Image Aspect</button>
+      </div>
+
+      <fieldset>
+        <legend>Palette JSON</legend>
+        <div class="row actions">
+          <input id="paletteInput" type="file" accept="application/json,.json" />
+          <button id="exportPaletteBtn" type="button">Export Palette JSON</button>
+        </div>
+        <p class="help">Expected format: { "name": "Palette", "colors": [{ "name": "Red", "hex": "#ff0000" }] }</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Blueprint</legend>
+        <div class="row actions">
+          <button id="exportBlueprintBtn" type="button">Export Blueprint JSON</button>
+          <input id="importBlueprintInput" type="file" accept="application/json,.json" />
+        </div>
+        <div class="row actions">
+          <button id="exportImageBtn" type="button">Export Blueprint PNG</button>
+        </div>
+        <div class="row split">
+          <div>
+            <label for="exportOrder">Used color order</label>
+            <select id="exportOrder">
+              <option value="countDesc">By bead count (high to low)</option>
+              <option value="countAsc">By bead count (low to high)</option>
+              <option value="palette">Palette order (unsorted)</option>
+              <option value="name">By color name</option>
+            </select>
+          </div>
+        </div>
+        <div class="row split">
+          <div>
+            <label for="metaProject">Project</label>
+            <input id="metaProject" type="text" />
+          </div>
+          <div>
+            <label for="metaArtist">Artist</label>
+            <input id="metaArtist" type="text" />
+          </div>
+        </div>
+        <div class="row split">
+          <div>
+            <label for="metaPattern">Pattern</label>
+            <input id="metaPattern" type="text" />
+          </div>
+          <div>
+            <label for="metaDate">Date</label>
+            <input id="metaDate" type="text" />
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Editor</legend>
+        <div class="row split">
+          <div>
+            <label for="brushSize">Pencil size</label>
+            <input id="brushSize" type="range" min="1" max="9" step="1" value="1" />
+          </div>
+          <div>
+            <label for="brushSizeValue">Brush preview</label>
+            <input id="brushSizeValue" type="text" value="1 x 1" readonly />
+          </div>
+        </div>
+        <div class="row actions">
+          <button id="undoBtn" type="button">Undo</button>
+          <button id="redoBtn" type="button">Redo</button>
+        </div>
+      </fieldset>
+
+      <div class="row">
+        <strong id="status">Load an image to begin.</strong>
+      </div>
+    </section>
+
+    <section class="panel workspace">
+      <div class="canvas-wrap">
+        <canvas id="patternCanvas" width="640" height="640"></canvas>
+      </div>
+      <div class="palette-list" id="paletteList"></div>
+    </section>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
